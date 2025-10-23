@@ -92,6 +92,62 @@ async def test_html_conversion():
         return False
 
 
+async def test_markdown_conversion():
+    """Test Markdown to PDF conversion"""
+    print("\nTesting Markdown to PDF conversion...")
+    try:
+        markdown_content = """# Test Markdown Document
+
+This is a **test** document with some *formatting*.
+
+## Features
+- Bullet points
+- **Bold text**
+- *Italic text*
+
+## Code Example
+```python
+def hello():
+    print("Hello, World!")
+```
+"""
+
+        # Create the HTML template that references the markdown
+        html_template = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Markdown Test</title>
+  </head>
+  <body>
+    {{ toHTML "content.md" }}
+  </body>
+</html>"""
+
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            files = {
+                "index.html": ("index.html", html_template, "text/html"),
+                "content.md": ("content.md", markdown_content, "text/markdown")
+            }
+            response = await client.post(
+                f"{GOTENBERG_URL}/forms/chromium/convert/markdown",
+                files=files
+            )
+            response.raise_for_status()
+
+            # Save test PDF
+            output_path = Path("test_output/markdown_test.pdf")
+            output_path.parent.mkdir(exist_ok=True)
+            output_path.write_bytes(response.content)
+
+            print(f"✓ Successfully converted Markdown to PDF: {output_path}")
+            print(f"  PDF size: {len(response.content)} bytes")
+            return True
+    except Exception as e:
+        print(f"✗ Markdown conversion failed: {e}")
+        return False
+
+
 async def main():
     """Run all tests"""
     print("=" * 60)
@@ -106,6 +162,7 @@ async def main():
     if results[0]:  # Only continue if connection works
         results.append(await test_url_conversion())
         results.append(await test_html_conversion())
+        results.append(await test_markdown_conversion())
 
     # Summary
     print("\n" + "=" * 60)

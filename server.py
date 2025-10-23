@@ -204,7 +204,26 @@ async def convert_html_to_pdf(params: ConvertHtmlParams) -> str:
 async def convert_markdown_to_pdf(params: ConvertMarkdownParams) -> str:
     """Convert Markdown content to PDF"""
     async with httpx.AsyncClient(timeout=60.0) as client:
-        files = {"index.html": ("index.html", params.markdown_content, "text/markdown")}
+        # Gotenberg markdown route requires:
+        # 1. An index.html file with template that references the .md file
+        # 2. A .md file with the actual markdown content
+
+        # Create the HTML template that will render the markdown
+        html_template = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Document</title>
+  </head>
+  <body>
+    {{ toHTML "content.md" }}
+  </body>
+</html>"""
+
+        files = {
+            "index.html": ("index.html", html_template, "text/html"),
+            "content.md": ("content.md", params.markdown_content, "text/markdown")
+        }
 
         if params.landscape:
             files["landscape"] = (None, "true")
