@@ -20,12 +20,14 @@ Add this to your `~/Library/Application Support/Claude/claude_desktop_config.jso
 {
   "mcpServers": {
     "gotenberg": {
-      "command": "~/miniforge3/envs/energy311/bin/python",
-      "args": ["/Users/ashah/work/gotenberg-mcp/server.py"]
+      "command": "python3",
+      "args": ["/absolute/path/to/gotenberg-mcp/server.py"]
     }
   }
 }
 ```
+
+**Note:** Replace `/absolute/path/to/gotenberg-mcp/` with the actual path where you cloned this repository.
 
 Then restart Claude Desktop.
 

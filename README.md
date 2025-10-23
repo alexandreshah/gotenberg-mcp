@@ -49,12 +49,14 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 {
   "mcpServers": {
     "gotenberg": {
-      "command": "~/miniforge3/envs/energy311/bin/python",
-      "args": ["/Users/ashah/work/gotenberg-mcp/server.py"]
+      "command": "python3",
+      "args": ["/absolute/path/to/gotenberg-mcp/server.py"]
     }
   }
 }
 ```
+
+Note: Replace `/absolute/path/to/gotenberg-mcp/` with the actual path where you cloned this repository. If using a virtual environment, use the full path to that Python executable.
 
 ### Windows
 Edit `%APPDATA%\Claude\claude_desktop_config.json`:
@@ -64,7 +66,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json`:
   "mcpServers": {
     "gotenberg": {
       "command": "python",
-      "args": ["C:\\path\\to\\gotenberg-mcp\\server.py"]
+      "args": ["C:\\absolute\\path\\to\\gotenberg-mcp\\server.py"]
     }
   }
 }
